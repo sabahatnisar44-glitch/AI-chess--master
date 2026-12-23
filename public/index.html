@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Chess Master</title><link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<aside>
+  <h2>Game settings</h2>
+  <label>Mode<select id="mode"><option>Human vs AI</option><option>Human vs Human</option><option>AI vs AI</option></select></label>
+  <label>AI difficulty<select id="level"><option>Easy</option><option selected>Medium</option><option>Hard</option></select></label>
+  <label>Play as<select id="human"><option>White</option><option>Black</option></select></label>
+  <p class="muted">Search depth: Easy 1, Medium 2, Hard 3</p>
+  <button id="new">New game</button>
+</aside>
+<main>
+  <header><h1>♛ AI CHESS MASTER</h1><p>STRATEGY • PRECISION • LEARNING</p></header>
+  <div id="status" role="status">Loading…</div>
+  <div class="columns">
+    <section>
+      <h2>Chessboard</h2>
+      <button id="ai" class="primary" hidden></button>
+      <div id="board"></div>
+      <label>Pawn promotion<select id="promotion"><option value="q">Queen</option><option value="r">Rook</option><option value="b">Bishop</option><option value="n">Knight</option></select></label>
+      <div class="row"><button id="undo">↶ Undo</button><button id="redo">↷ Redo</button><button id="restart">Restart</button><button id="analyse">Analyse</button></div>
+    </section>
+    <section>
+      <h2>Game information</h2>
+      <h3>Captured pieces</h3><p>White captured: <span id="capW"></span></p><p>Black captured: <span id="capB"></span></p>
+      <h3>Move history</h3><pre id="history"></pre>
+      <p class="muted" id="stats"></p>
+      <h3>Chess assistant</h3><p id="assistant" aria-live="polite">Select Analyse position for a suggestion.</p>
+    </section>
+  </div>
+  <hr>
+  <h2>Learning centre</h2>
+  <nav id="tabs"><button aria-pressed="true">Rules</button><button aria-pressed="false">Piece guide</button><button aria-pressed="false">Opening tips</button><button aria-pressed="false">Tactical puzzle</button></nav>
+  <div class="panel">White moves first. Players alternate legal moves. The goal is checkmate. A king is never captured. Draws include stalemate, repetition, the fifty-move rule and insufficient material.</div>
+  <div class="panel" hidden>Pawn: moves forward and captures diagonally. Knight: L shape. Bishop: diagonally. Rook: horizontally or vertically. Queen: combines rook and bishop movement. King: one square. Special rules include castling, en passant and promotion.</div>
+  <div class="panel" hidden>Control the centre, develop knights and bishops, castle when safe, avoid unnecessary repeated moves, and do not bring the queen out too early.</div>
+  <div class="panel" hidden>Puzzle — White to move. FEN: <code>7k/6pp/8/8/8/5Q2/6PP/6K1 w - - 0 1</code>. Look for a forcing move.</div>
+  <p class="muted">AI Chess Master · Browser edition · python-chess · Minimax with Alpha-Beta pruning</p>
+</main>
+<script src="/app.js"></script>
+</body>
+</html>
